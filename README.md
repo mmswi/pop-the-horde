@@ -10,9 +10,9 @@ shadows and bloom.
 
 ## Why it exists
 
-It is a game, and it is also an ad. It promotes [teamabled](https://teamabled.com), my startup, where
-people write documents together. That is why every road has a teamabled board and the screen says
-"Sponsored by teamabled".
+This is a game demo, made only to promote [teamabled](https://teamabled.com), my startup, where people
+write documents together. That is why every road has a teamabled board and the screen says "Sponsored by
+teamabled".
 
 I am building teamabled in public, and this repo is part of that. The code is open: read how the game
 is made, change it, or take what you need for your own.
@@ -65,8 +65,12 @@ the sound and the UI know about the browser. That is why `bun test` can play a w
 
 ## License
 
-[MIT](LICENSE). The two fonts, Bagel Fat One and Instrument Sans, are under the SIL Open Font License 1.1.
+The code of the game is under the [MIT](LICENSE) licence. The two fonts, Bagel Fat One and Instrument
+Sans, are under the SIL Open Font License 1.1.
 
-The licence does not cover teamabled: its name, its logo (`src/ui/teamabled-logo.svg`) and anything else
-that belongs to [teamabled.com](https://teamabled.com) stay the property of teamabled. If you publish
-your own version of the game, take them out.
+**teamabled is not under MIT.** The licence does not cover the teamabled name, the logo
+(`src/ui/teamabled-logo.svg`), the teamabled.com website and product, or anything else that belongs to
+teamabled. If you publish your own version of the game, take the name and the logo out.
+
+The game is a demo and a promotion, nothing more. Nothing in this repo or in the game is an offer, a
+promise or a contract from teamabled, and using the code creates no obligation for teamabled.
