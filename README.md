@@ -66,3 +66,7 @@ the sound and the UI know about the browser. That is why `bun test` can play a w
 ## License
 
 [MIT](LICENSE). The two fonts, Bagel Fat One and Instrument Sans, are under the SIL Open Font License 1.1.
+
+The licence does not cover teamabled: its name, its logo (`src/ui/teamabled-logo.svg`) and anything else
+that belongs to [teamabled.com](https://teamabled.com) stay the property of teamabled. If you publish
+your own version of the game, take them out.
