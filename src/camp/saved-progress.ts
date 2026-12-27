@@ -1,7 +1,7 @@
 import type { UpgradeRanks, Wallet } from './workshop.ts'
 import { UPGRADES } from './workshop.ts'
 
-const STORAGE_KEY = 'last-surviver.progress'
+const STORAGE_KEY = 'pop-the-horde.progress'
 
 export interface Progress extends Wallet {
   level: number

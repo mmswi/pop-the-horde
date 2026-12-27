@@ -7,7 +7,7 @@ import { createMusic } from './music.ts'
 import type { SoundOutput } from './synth.ts'
 import { createNoiseBuffer, createReverb, midiToFrequency, playNoiseBurst, playTone } from './synth.ts'
 
-const STORAGE_KEY = 'last-surviver.is-muted'
+const STORAGE_KEY = 'pop-the-horde.is-muted'
 const MASTER_VOLUME = 1.25
 // A minor pentatonic, the scale of the music: pops climb it during a combo
 const POP_NOTES = [57, 60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84, 86, 88, 91, 93] as const

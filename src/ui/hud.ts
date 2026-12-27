@@ -5,7 +5,7 @@ import { describeReward } from '../render/road-objects.ts'
 import { WORLDS } from '../render/worlds.ts'
 import { findElement } from './page.ts'
 
-const COMBO_PRAISE = ['Juicy!', 'Splat fest!', 'Jelly storm!', 'Unstoppable!', 'Goopocalypse!', 'Legendary!', 'Is this legal?', 'Last surviver!'] as const
+const COMBO_PRAISE = ['Juicy!', 'Splat fest!', 'Jelly storm!', 'Unstoppable!', 'Goopocalypse!', 'Legendary!', 'Is this legal?', 'Pop star!'] as const
 const SMALLEST_COMBO_SHOWN = 10
 const HINT_SECONDS = 4.5
 

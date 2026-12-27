@@ -63,7 +63,7 @@ export const createCampScreen = ({ onPlay, onBuy }: CampActions): CampScreen => 
   elements.playButton.addEventListener('click', onPlay)
 
   elements.shareButton.addEventListener('click', async () => {
-    const message = { title: 'Last Surviver', text: shareText, url: location.origin + location.pathname }
+    const message = { title: 'Pop the Horde', text: shareText, url: location.origin + location.pathname }
     try {
       if (navigator.share) {
         await navigator.share(message)
@@ -87,7 +87,7 @@ export const createCampScreen = ({ onPlay, onBuy }: CampActions): CampScreen => 
 
   const showFirstVisit = ({ level }: Progress): void => {
     delete document.body.dataset.result
-    elements.title.textContent = 'Last Surviver'
+    elements.title.textContent = 'Pop the Horde'
     elements.story.textContent = 'Steer the squad. Pick your gates. Pop the horde.'
     elements.playButton.textContent = level === 1 ? 'Play' : `Play level ${level}`
   }
@@ -103,7 +103,7 @@ export const createCampScreen = ({ onPlay, onBuy }: CampActions): CampScreen => 
       const isNewWorld = nextWorld !== WORLDS[plan.worldIndex]
       elements.story.textContent = isNewWorld ? `The road goes on to ${nextWorld.name}.` : 'They are sending more. Bigger ones.'
       elements.playButton.textContent = `Next: level ${level}`
-      shareText = `I popped ${battle.kills} jellies and beat ${boss.name} on level ${plan.level} of Last Surviver. Your turn:`
+      shareText = `I popped ${battle.kills} jellies and beat ${boss.name} on level ${plan.level} of Pop the Horde. Your turn:`
       return
     }
     const share = Math.min(99, Math.floor((squad.z / (plan.length - 26)) * 100))
@@ -116,7 +116,7 @@ export const createCampScreen = ({ onPlay, onBuy }: CampActions): CampScreen => 
       `Reinforcements: +${findReinforcements(lossesInARow)} astronauts next time.`,
     ].join(' ')
     elements.playButton.textContent = `Retry level ${level}`
-    shareText = `I made a ${bestCombo} combo on level ${plan.level} of Last Surviver, then got buried in jelly. Can you do better?`
+    shareText = `I made a ${bestCombo} combo on level ${plan.level} of Pop the Horde, then got buried in jelly. Can you do better?`
   }
 
   return {

@@ -1,4 +1,4 @@
-# Last Surviver
+# Pop the Horde
 
 A lane shooter for the browser. Steer a squad of tiny astronauts down a road, pick the gates that make
 it grow, and pop a horde of angry jelly before it reaches you. Every level ends with a boss. Coins buy

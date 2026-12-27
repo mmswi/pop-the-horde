@@ -1,4 +1,4 @@
-# Last Surviver
+# Pop the Horde
 
 A browser game built from JavaScript and math. Other tools are allowed when they earn their place;
 say why when adding one.

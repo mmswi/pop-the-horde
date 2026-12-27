@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "last-surviver",
+      "name": "pop-the-horde",
       "dependencies": {
         "@fontsource-variable/instrument-sans": "^6.0.0",
         "@fontsource/bagel-fat-one": "^6.0.0",
