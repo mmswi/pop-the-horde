@@ -53,3 +53,7 @@ the sound and the UI know about the browser. That is why `bun test` can play a w
 
 `?level=7` opens level 7 with a squad that fits it, and leaves your saved progress alone. Add
 `&autoplay` and the autopilot plays on its own, which is handy for recording videos.
+
+## License
+
+[MIT](LICENSE). The two fonts, Bagel Fat One and Instrument Sans, are under the SIL Open Font License 1.1.
