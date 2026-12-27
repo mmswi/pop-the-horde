@@ -8,6 +8,15 @@ Everything you see and hear is computed: no images, no models, no sound files. T
 fonts and the sponsor's logo. The only library is [three.js](https://threejs.org), for instancing,
 shadows and bloom.
 
+## Why it exists
+
+It is a game, and it is also an ad. It promotes [teamabled](https://teamabled.com), my startup, where
+people write documents together. That is why every road has a teamabled board and the screen says
+"Sponsored by teamabled".
+
+I am building teamabled in public, and this repo is part of that. The code is open: read how the game
+is made, change it, or take what you need for your own.
+
 ## Run it
 
 Needs [Bun](https://bun.sh).
