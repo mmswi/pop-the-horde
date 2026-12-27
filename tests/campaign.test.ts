@@ -6,7 +6,7 @@ import type { PlayerOrders } from '../src/battle/battle.ts'
 import { createBattle, stepBattle } from '../src/battle/battle.ts'
 import { createLevelPlan } from '../src/battle/level-generator.ts'
 import type { Wallet } from '../src/camp/workshop.ts'
-import { buyUpgrade, findPerks, findUpgradePrice, UPGRADES } from '../src/camp/workshop.ts'
+import { buyCheapestUpgrades, findPerks, NO_UPGRADES } from '../src/camp/workshop.ts'
 
 const STEP_SECONDS = 1 / 60
 // Slower than a careful player, faster than a distracted one
@@ -32,20 +32,13 @@ const fight = (
   return battle
 }
 
-const buyCheapestUpgrades = (wallet: Wallet): Wallet => {
-  const [cheapest] = UPGRADES
-    .map(({ id }) => ({ id, price: findUpgradePrice(id, wallet.ranks[id]) }))
-    .sort((left, right) => left.price - right.price)
-  return cheapest.price > wallet.coins ? wallet : buyCheapestUpgrades(buyUpgrade(wallet, cheapest.id))
-}
-
 interface LevelRecord {
   attempts: number
   secondsToWin: number
 }
 
 const playCampaign = (levelCount: number): LevelRecord[] => {
-  let wallet: Wallet = { coins: 0, ranks: { recruits: 0, power: 0, fireRate: 0, overdrive: 0, greed: 0 } }
+  let wallet: Wallet = { coins: 0, ranks: NO_UPGRADES }
   return Array.from({ length: levelCount }, (_, index) => {
     for (let attempts = 1; attempts <= 15; attempts++) {
       const battle = fight(index + 1, findPerks(wallet.ranks, attempts - 1), attempts)
@@ -75,8 +68,6 @@ describe('campaign', () => {
   })
 
   test('standing still does not win', () => {
-    const noUpgrades = findPerks({ recruits: 0, power: 0, fireRate: 0, overdrive: 0, greed: 0 })
-
-    expect(fight(3, noUpgrades, 1, findIdleOrders).phase).toBe('lost')
+    expect(fight(3, findPerks(NO_UPGRADES), 1, findIdleOrders).phase).toBe('lost')
   })
 })

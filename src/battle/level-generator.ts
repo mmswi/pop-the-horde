@@ -150,12 +150,16 @@ const createRail = (z: number, side: number, valuePerGate: number): GatePlan[] =
     value: valuePerGate, damagePerPoint: null, highestValue: valuePerGate,
   }))
 
-const createCoinTrail = (random: () => number, z: number): CoinPlan[] => {
-  const startX = randomBetween(random, -3.6, 3.6)
+// How strong the horde is on the first levels, as a share of full strength
+const BEGINNER_EASE: readonly number[] = [0.54, 0.76, 0.72, 0.9]
+const LEVELS_WITH_GUIDING_COINS = 2
+
+// The trail starts and ends at endX, with a bend between
+const createCoinTrail = (random: () => number, z: number, endX = randomBetween(random, -3.6, 3.6)): CoinPlan[] => {
   const swing = randomBetween(random, -2.4, 2.4)
   return Array.from({ length: 7 }, (_, index) => ({
-    x: clamp(startX + Math.sin((index / 6) * Math.PI) * swing, -4.6, 4.6),
-    z: z + index * 1.25,
+    x: clamp(endX + Math.sin((index / 6) * Math.PI) * swing, -4.6, 4.6),
+    z: z + index * 1.7,
   }))
 }
 
@@ -174,8 +178,8 @@ export const createLevelPlan = (level: number): LevelPlan => {
   const random = createRandom(level * 7919)
   const expectedBoost = findExpectedBoost(level)
   const enemyHealth = expectedBoost * (1 + (level - 1) * 0.045)
-  const beginnerEase = lerp(0.62, 1, clamp((level - 1) / 4, 0, 1))
-  const pressure = Math.min(1.4, 0.51 + level * 0.036) * beginnerEase
+  const beginnerEase = BEGINNER_EASE[level - 1] ?? 1
+  const pressure = Math.min(1.4, 0.5 + level * 0.033) * beginnerEase
   const worldIndex = Math.floor((level - 1) / LEVELS_PER_WORLD) % Object.keys(BOSS_KINDS).length
 
   const gates: GatePlan[] = []
@@ -254,8 +258,11 @@ export const createLevelPlan = (level: number): LevelPlan => {
 
   const fights = chooseFights(level, random)
   fights.forEach((fight, rowIndex) => {
-    gates.push(...createGateRow({ random, level, z, rowIndex, squad: imagineSquad() }))
-    coins.push(...createCoinTrail(random, z - 12))
+    const gateRow = createGateRow({ random, level, z, rowIndex, squad: imagineSquad() })
+    gates.push(...gateRow)
+    // Newcomers follow the coins to a good gate. Later the coins tempt them to the wrong side.
+    const goodGate = gateRow.find(({ value }) => value > 0)
+    coins.push(...createCoinTrail(random, z - 12, level <= LEVELS_WITH_GUIDING_COINS ? goodGate?.x : undefined))
     expectedCount *= rowIndex === 2 ? 2 : 1.5
     z += GATE_TO_FIGHT_METRES
     z += placeFight(fight, imagineSquad(), rowIndex / (fights.length - 1))

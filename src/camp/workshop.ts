@@ -17,6 +17,8 @@ export interface Wallet {
   ranks: UpgradeRanks
 }
 
+export const NO_UPGRADES: UpgradeRanks = { recruits: 0, power: 0, fireRate: 0, overdrive: 0, greed: 0 }
+
 const START_COUNT = 5
 const OVERDRIVE_SECONDS = 4.5
 const REINFORCEMENTS_PER_LOSS = 2
@@ -45,4 +47,11 @@ export const buyUpgrade = ({ coins, ranks }: Wallet, upgradeId: UpgradeId): Wall
   const price = findUpgradePrice(upgradeId, ranks[upgradeId])
   if (price > coins) return { coins, ranks }
   return { coins: coins - price, ranks: { ...ranks, [upgradeId]: ranks[upgradeId] + 1 } }
+}
+
+export const buyCheapestUpgrades = (wallet: Wallet): Wallet => {
+  const [cheapest] = UPGRADES
+    .map(({ id }) => ({ id, price: findUpgradePrice(id, wallet.ranks[id]) }))
+    .sort((left, right) => left.price - right.price)
+  return cheapest.price > wallet.coins ? wallet : buyCheapestUpgrades(buyUpgrade(wallet, cheapest.id))
 }
