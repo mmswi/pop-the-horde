@@ -663,6 +663,22 @@ button {
 }
 
 /* A phone held sideways has no room for a tall title */
+@media (max-width: 23rem) {
+  .corner {
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .sound-button,
+  .sponsor {
+    padding: 0 0.65rem;
+  }
+
+  .sponsor img {
+    height: 1.3rem;
+  }
+}
+
 @media (max-height: 34rem) {
   .camp h1,
   [data-result] .camp h1 {
