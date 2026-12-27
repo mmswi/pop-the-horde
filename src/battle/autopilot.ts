@@ -6,6 +6,7 @@ import { BATTLE_PHASES } from './battle-state.ts'
 import type { PlayerOrders } from './battle.ts'
 import { BOSS_RADIUS } from './boss.ts'
 import { ENEMY_KINDS } from './enemy-kinds.ts'
+import { isInsideGate } from './gates.ts'
 import { GATE_KINDS } from './level-plan.ts'
 import { POD_HALF_SIZE } from './pods.ts'
 import { ROAD_HALF_WIDTH } from './road.ts'
@@ -18,8 +19,6 @@ const PLANNING_METRES = 30
 const COST_PER_METRE = 0.012
 const ENEMIES_THAT_CALL_FOR_OVERDRIVE = 14
 const OVERDRIVE_ALARM_METRES = 9
-
-const isAtGate = (x: number, gate: Gate): boolean => Math.abs(x - gate.x) <= gate.halfWidth
 
 const findGateWorth = ({ squad }: Battle, { kind, value, damagePerPoint, highestValue }: Gate): number => {
   if (kind === GATE_KINDS.multiply) return value - 1
@@ -46,7 +45,7 @@ const scorePlace = (battle: Battle, x: number): number => {
   let score = -Math.abs(x - squad.x) * COST_PER_METRE
 
   for (const gate of gates) {
-    if (!gate.isUsed && isAhead(gate.z) && isAtGate(x, gate)) score += findGateWorth(battle, gate) * 1.2
+    if (!gate.isUsed && isAhead(gate.z) && isInsideGate(gate, x)) score += findGateWorth(battle, gate) * 1.2
   }
   for (const pod of pods) {
     if (isAhead(pod.z) && Math.abs(x - pod.x) < POD_HALF_SIZE + halfWidth * 0.5) score += findPodWorth(battle, pod)

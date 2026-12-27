@@ -90,4 +90,9 @@ export const stepBattle = (
   moveBolts(battle, seconds)
   flyDrones(battle, seconds)
   removePoppedEnemies(battle)
+  // The battle stands still from here on, and shots would hang in the air
+  if (isBattleOver(battle)) {
+    battle.bolts = []
+    battle.missiles = []
+  }
 }

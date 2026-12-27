@@ -63,6 +63,12 @@ describe('gates', () => {
     expect(play(startBattle({ gates: plusFiveOrMinusFour }), { seconds: 3, x: -3 }).squad.count).toBe(6)
   })
 
+  test('nobody gets both gates of a pair by walking exactly between them', () => {
+    const plusFiveTwice = [createGate({ x: 3, value: 5 }), createGate({ x: -3, value: 5 })]
+
+    expect(play(startBattle({ gates: plusFiveTwice }), { seconds: 4, x: 0 }).squad.count).toBe(15)
+  })
+
   test('a multiply gate doubles the squad', () => {
     const gates = [createGate({ kind: GATE_KINDS.multiply, x: 0, halfWidth: 6, value: 2 })]
 
@@ -194,6 +200,14 @@ describe('boss', () => {
     play(battle, { seconds: 20 })
     expect(battle.phase).toBe('won')
     expect(Math.round(battle.coinsEarned)).toBe(100)
+  })
+
+  test('beating it leaves no shots hanging in the air', () => {
+    const battle = startBattle({ length: 40 })
+    playUntil(battle, () => battle.phase === 'won')
+
+    expect(battle.bolts).toEqual([])
+    expect(battle.missiles).toEqual([])
   })
 
   test('warns before every blow, and stepping out of the marked ground saves the squad', () => {

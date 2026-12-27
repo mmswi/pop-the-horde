@@ -14,6 +14,13 @@ export const createGate = (plan: GatePlan): Gate => ({
 
 export const isGoodGate = ({ value }: GatePlan): boolean => value >= 0
 
+// The gates of a pair touch in the middle of the road. That line belongs to the left gate only, or
+// a squad walking on it would get both.
+export const isInsideGate = ({ x, halfWidth }: GatePlan, squadX: number): boolean => {
+  const reach = halfWidth + (halfWidth < NARROW_GATE_HALF_WIDTH ? NARROW_GATE_TOLERANCE : 0)
+  return squadX > x - reach && squadX <= x + reach
+}
+
 export const chargeGate = (battle: Battle, gate: Gate, damage: number): void => {
   if (gate.damagePerPoint === null) return
   const wasGood = isGoodGate(gate)
@@ -40,9 +47,7 @@ export const passGates = (battle: Battle, seconds: number): void => {
     gate.secondsSinceHit += seconds
     if (gate.isUsed || squad.z < gate.z) continue
     gate.isUsed = true
-    const tolerance = gate.halfWidth < NARROW_GATE_HALF_WIDTH ? NARROW_GATE_TOLERANCE : 0
-    const isInside = Math.abs(squad.x - gate.x) <= gate.halfWidth + tolerance
-    if (!isInside) continue
+    if (!isInsideGate(gate, squad.x)) continue
     const countBefore = squad.count
     applyGate(battle, gate)
     battle.events.push({ type: BATTLE_EVENTS.gatePassed, gate, countChange: squad.count - countBefore })
