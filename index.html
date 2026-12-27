@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b1033" />
+    <meta name="description" content="Steer a squad of tiny astronauts, pick the right gates and pop a horde of angry jelly. Free in your browser." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2c4 7 14 11 14 22a14 14 0 0 1-28 0C6 13 16 9 20 2z' fill='%23ff3b6b'/%3E%3Ccircle cx='14.500' cy='23' r='4' fill='%23fff'/%3E%3Ccircle cx='25.500' cy='23' r='4' fill='%23fff'/%3E%3Ccircle cx='15.500' cy='24' r='2' fill='%231b1033'/%3E%3Ccircle cx='24.500' cy='24' r='2' fill='%231b1033'/%3E%3C/svg%3E"
+    />
+    <title>Last Surviver</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body data-phase="loading">
+    <canvas id="game-canvas" aria-label="Last Surviver game view"></canvas>
+    <div class="overdrive-light" aria-hidden="true"></div>
+    <div class="hurt-light" id="hurt-light" aria-hidden="true"></div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="march">
+        <span class="march-level" id="march-level"></span>
+        <div class="march-track"><span id="march-fill"></span></div>
+        <span class="march-boss" id="march-boss"></span>
+      </div>
+      <div class="boss-bar" id="boss-bar">
+        <strong id="boss-name"></strong>
+        <div class="boss-track"><span class="boss-lost" id="boss-lost"></span><span id="boss-fill"></span></div>
+      </div>
+      <div class="purse"><i class="coin"></i><span id="purse-value">0</span></div>
+      <div class="combo" id="combo"><strong id="combo-value"></strong><span>combo</span></div>
+      <div class="call-outs" id="call-outs"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <button type="button" class="overdrive-button" id="overdrive-button" aria-label="Start overdrive">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 3 8 23h10l-3 14 17-21H21z" fill="currentColor" /></svg>
+    </button>
+    <button type="button" class="pause-button" id="pause-button" aria-label="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" /></svg>
+    </button>
+
+    <main class="camp" id="camp">
+      <header class="camp-top">
+        <p class="camp-place" id="camp-place"></p>
+        <h1 id="camp-title"></h1>
+        <p class="camp-story" id="camp-story"></p>
+        <dl class="camp-numbers" id="camp-numbers"></dl>
+      </header>
+      <div class="camp-play">
+        <button type="button" class="play-button" id="play-button"></button>
+        <button type="button" class="share-button" id="share-button">Challenge a friend</button>
+        <p class="camp-help" id="camp-help"></p>
+      </div>
+      <section class="workshop" id="workshop" aria-label="Upgrades">
+        <p class="workshop-purse"><i class="coin"></i><span id="workshop-coins"></span></p>
+        <div class="upgrades" id="upgrades"></div>
+      </section>
+    </main>
+
+    <section class="notice paused-notice" aria-label="Paused">
+      <h2>Paused</h2>
+      <button type="button" class="play-button" id="resume-button">Keep going</button>
+    </section>
+    <section class="notice unsupported-notice">
+      <h2>The battle can't load here</h2>
+      <p>Last Surviver needs WebGL2. Try a recent Chrome, Safari, Edge or Firefox with hardware acceleration on.</p>
+    </section>
+
+    <footer class="corner">
+      <button type="button" class="sound-button" id="sound-button" aria-pressed="true">Sound on</button>
+      <a class="sponsor" href="https://teamabled.com" target="_blank" rel="noopener">
+        Sponsored by <img src="./src/ui/teamabled-logo.svg" alt="teamabled" />
+      </a>
+    </footer>
+    <div class="curtain" id="curtain" aria-hidden="true"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
